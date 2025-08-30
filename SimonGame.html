@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="SimonGame.css">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Simon Game</h1>
+    <br> <br>
+    <h2 class="level">Press any key to start</h2>
+
+     <br>
+
+    <div id="main">
+        <div  class="s red">1</div>
+        <div class="s green">2</div>
+        <div  class="s blue">3</div>
+        <div  class="s yellow">4</div>
+    </div>
+
+    <script >
+        let game=[];
+let user= [];
+let buttons = ["red","green","blue","yellow"];
+let start = true;
+let level = 0;
+let highestScore =0;
+
+let score = 0;
+
+let mes = document.querySelector("h2");
+
+let boxes = document.querySelectorAll(".s");
+
+
+let main = document.querySelector("#main");
+
+document.addEventListener("keydown",function(){
+    if(start == true){
+    console.log("Game start");
+    
+   levelup();
+   start = false;
+    }
+    
+});
+
+function flashup(btn){
+     btn.classList.add("flash");
+     setTimeout(function (){
+        btn.classList.remove("flash");
+     }, 100);
+    
+}
+
+function flashu(btn){
+     btn.classList.add("flashg");
+     setTimeout(function (){
+        btn.classList.remove("flashg");
+     }, 200);
+    
+}
+
+
+function levelup(){
+   user= [];
+    level++;
+ mes.innerText = `Level ${level}`;
+
+let inde = Math.floor(Math.random()*4);
+
+let indebtn = buttons[inde];
+let btn = document.querySelector(`.${indebtn}`);
+
+game.push(indebtn);
+console.log(game);
+ flashu(btn);
+
+}
+
+boxes.forEach(box => {
+  box.addEventListener("click", function () {
+    let color = this.classList[1]; // second class = red/green/blue/yellow
+    flashup(this);
+    user.push(color);
+
+    checkAnswer(user.length - 1);
+  });
+});
+
+function checkAnswer(currentIndex) {
+  if (user[currentIndex] === game[currentIndex]) {
+    if (user.length === game.length) {
+      // move to next level after small delay
+      setTimeout(levelup, 1000);
+    }
+  } else {
+    endgame();
+  }
+}
+
+function endgame(){
+    document.querySelector("body").style.backgroundColor = "red";
+    score = 10*(level-1);
+
+    if (score > highestScore) {
+    highestScore = score; // update highest score
+  }
+    mes.innerText = `GAME OVER!  Your score is ${10*(level-1)}, Highest score ${highestScore}. Press any Key to start.`;
+
+    start = true;
+    level =0 ;
+    game = [];
+    setTimeout(() => {
+    document.body.style.backgroundColor = "rgb(224, 224, 224)";
+  }, 500);
+
+}
+    </script>
+</body>
+</html>
